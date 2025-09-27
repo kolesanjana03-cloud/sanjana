@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mobiles - Shopkart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 30px;
+      color: #2c3e50;
+    }
+
+    h1 {
+      margin-bottom: 0.5em;
+    }
+
+    p {
+      margin-bottom: 2em;
+      font-size: 1.2rem;
+    }
+
+    .product-image {
+      width: 350px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin-bottom: 2em;
+    }
+
+    a.back-home {
+      display: inline-block;
+      text-decoration: none;
+      background-color: #2c3e50;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    a.back-home:hover {
+      background-color: #1a2733;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mobiles Section</h1>
+  <p>Explore a wide range of smartphones and accessories.</p>
+
+  <img
+    src="https://www.thechennaimobiles.com/_next/image?url=https%3A%2F%2Fapi.thechennaimobiles.com%2F1740305680766.jpg&w=1600&q=75" 
+    alt="Mobile Phones" 
+    class="product-image" 
+  />
+
+  <br />
+  <button onclick="back()">← Back to Home</button>
+
+  <script>
+    function back() {
+      window.location.href = "/back";
+    }
+  </script>
+</body>
+</html>

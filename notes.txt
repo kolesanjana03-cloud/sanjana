@@ -1,0 +1,74 @@
+Server-side web frameworks:
+we have server-side web frameworks to take care of all these requirements.
+*Express (node js)
+*Django(Python)
+*Ruby on rails (Ruby)
+spring Boot (Java)
+
+Express JS:
+Express Js is a  free and open source server side web application framework for node js.
+
+Express Js provies robust set of features to build web and mobile applications quickly  and easily.
+
+Installing express js package:
+npm install express--save
+
+Creating Express server instance:
+const express=require('express');
+const app =express();
+
+Assigning port number:
+const express=require('express');
+const app=express();
+app.listen(3000);
+
+HTTP request and response:
+http request:
+method:GET
+URL:http://localhost:3000/
+Path:/
+
+HTTP response:
+status:200
+body:Hello world!
+
+Handling Http request:
+app.METHOD(PATH,HANDLER)
+equivalent to app.action(where,what-to-do)
+
+Method
+app.METHOD(path,handler)
+METHOD is an HTTP request method,lowercase.
+
+
+Handling GET Request: 
+const express =require('express');
+const app=express();
+app.get('/',(request,response)=>{
+});
+app.listen(3000);
+
+request: express will send the HTTP request information to the handler.
+response:to handle the response of HTTP request.
+
+Sending HTTP response:
+const express=require('express');
+const app=express();
+app.get('/',(request,response)=>{
+response.send("Hello World");
+});
+app.listen(3000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+

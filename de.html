@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopkart</title>
+  <style>
+    
+body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f7f7f7;
+      color: #333;
+      text-align: center;
+    }
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 0.2em;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5em;
+    }
+
+    .hero-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 2em;
+    }
+
+.categories {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 2em;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto 3em auto;
+      text-align: center;
+    }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto 3em auto;
+      text-align: center;
+    }
+
+    .category {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .category:hover {
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .category img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .category-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #34495e;
+    }
+  </style>
+</head>
+<body>
+  <h1>Shopkart</h1>
+  <p>Welcome to Shopkart website.</p>
+
+  <img
+    src="https://static.vecteezy.com/system/resources/previews/033/953/976/non_2x/online-shopping-concept-e-commerce-flash-sale-discount-payment-cashless-digital-flat-illustration-the-concept-of-online-shopping-on-social-media-app-shopping-online-on-website-or-mobile-free-vector.jpg"
+    alt="Online Shopping"
+    class="hero-image"
+  />
+
+  <div class="categories">
+    <div class="category">
+      <img src="https://suprememobiles.in/cdn/shop/files/mobiles.jpg" height="400" width="300" alt="Mobiles" />
+      <div class="category-title">Mobiles</div>
+    </div>
+
+    <div class="category">
+      <img src="https://static-assets.business.amazon.com/assets/in/24th-jan/705_Website_Blog_Appliances_1450x664.jpg.transform/1450x664/image.jpg" height="400" width="300" alt="Appliances" />
+      <div class="category-title">Appliances</div>
+    </div>
+
+    <div class="category">
+      <img src="https://ae01.alicdn.com/kf/S9942d630716540da8ee89ac49a7b785aF/Ladies-Vintage-Boho-Summer-Dress-Women-Sleeveless-Casual-Holiday-Striped-Shirt-Dress-Women-Sundress-Outfits-Female.jpg" height="400" width="300" alt="Clothes" />
+      <div class="category-title">Clothes</div>
+    </div>
+  </div>
+</body>
+</html>

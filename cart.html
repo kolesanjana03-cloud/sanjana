@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopkart - Your Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f7e3d3;
+      color: #333;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 0.5em;
+    }
+
+    .cart-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #2c3e50;
+      color: white;
+      text-align: left;
+    }
+
+    img.product-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .total-price {
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-align: right;
+      margin-top: 10px;
+      color: #e74c3c;
+    }
+
+    button#clear-cart {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      float: right;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    button#clear-cart:hover {
+      background-color: #c0392b;
+    }
+
+    p.empty-message {
+      font-size: 1.2rem;
+      color: #666;
+    }
+
+    a.back-link {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: bold;
+      border: 2px solid #2c3e50;
+      padding: 10px 20px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a.back-link:hover {
+      background-color: #2c3e50;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Your Cart</h1>
+
+  <div class="cart-container">
+    <table id="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Name</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+        <!-- Cart items will be injected here -->
+      </tbody>
+    </table>
+
+    <div class="total-price" id="total-price"></div>
+
+    <button id="clear-cart">Clear Cart</button>
+  </div>
+
+  <button onclick="back()">← Continue Shopping</button>
+
+  <script>
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartItemsContainer = document.getElementById('cart-items');
+      const totalPriceContainer = document.getElementById('total-price');
+      cartItemsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<tr><td colspan="3" class="empty-message">Your cart is empty.</td></tr>';
+        totalPriceContainer.textContent = '';
+        document.getElementById('clear-cart').style.display = 'none';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price;
+        const row = document.createElement('tr');
+
+        const imgCell = document.createElement('td');
+        const img = document.createElement('img');
+        img.src = item.img;
+        img.alt = item.name;
+        img.className = 'product-img';
+        imgCell.appendChild(img);
+
+        const nameCell = document.createElement('td');
+        nameCell.textContent = item.name;
+
+        const priceCell = document.createElement('td');
+        priceCell.textContent = '$' + item.price.toFixed(2);
+
+        row.appendChild(imgCell);
+        row.appendChild(nameCell);
+        row.appendChild(priceCell);
+
+        cartItemsContainer.appendChild(row);
+      });
+
+      totalPriceContainer.textContent = 'Total: $' + total.toFixed(2);
+      document.getElementById('clear-cart').style.display = 'inline-block';
+    }
+
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      if (confirm('Are you sure you want to clear your cart?')) {
+        localStorage.removeItem('cart');
+        loadCart();
+      }
+    });
+window.onload = loadCart;
+function back() {
+      window.location.href = "/back";
+    }
+    window.onload = loadCart;
+  </script>
+</body>
+</html>

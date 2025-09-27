@@ -1,0 +1,24 @@
+<script>
+    function addToCart(name, price, img) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price, img });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      window.location.href = 'cart.html';
+    }
+  </script>
+
+
+
+
+
+//cart page
+server.get("./cart", (req, res) => {
+    res.sendFile("./product.html",{ root: __dirname });
+});
+
+
+
+
+server.get("./product", (req, res) => {
+    res.sendFile("./product.html",{ root: __dirname });
+});
